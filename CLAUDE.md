@@ -27,3 +27,9 @@ Usar solo redes, productos y precios reales del cliente. Lo que sea ejemplo se a
 | martingarrix.com | 6 | No dio detalle |
 
 En general le parecieron aburridas. Entiende que lo "pro" y minimalista varía según la cultura, pero su estilo pide impacto. Tiësto es la referencia de nivel.
+
+## Flyers y publicidad paga (23/12/2026)
+Entre dos versiones del mismo flyer eligió la de más impacto y urgencia, no la elegante y suave.
+- Franja de color fuerte a todo el ancho con la urgencia ("Últimos 2 días") y precio gigante.
+- Poco texto, foto grande y luminosa, y que se entienda en miniatura.
+- La urgencia siempre es real: fechas y cupos verdaderos.
