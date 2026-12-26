@@ -51,3 +51,7 @@ De la segunda tanda dijo: "básicos, principiantes", la trenza, la tijera y el e
 - **Fotografía de moda con vida** (pelo que se mueve, luz que recorre) antes que dibujos u objetos sueltos.
 - **Fondos en movimiento y paneles de vidrio transparente.**
 - **Primero una demo excelente, después las demás.** Mostrarla con la página y con un video.
+
+## Brillo sutil y objetivo de venta (26/12/2026)
+- **Brillo sutil.** De la demo Stephy dijo: "quitaría el brillo excesivo, más top de alto nivel". Nada de estrellitas ni destellos: el lujo sale de la luz, la foto, la tipografía y el movimiento.
+- **Prueba final de cada demo:** la dueña del negocio tiene que pensar "tengo que tener sí o sí esta página web". Que vea su nombre como en una campaña de moda y cómo le llega el pedido de una clienta.
