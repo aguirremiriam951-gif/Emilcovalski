@@ -27,3 +27,12 @@ Usar solo redes, productos y precios reales del cliente. Lo que sea ejemplo se a
 | martingarrix.com | 6 | No dio detalle |
 
 En general le parecieron aburridas. Entiende que lo "pro" y minimalista varía según la cultura, pero su estilo pide impacto. Tiësto es la referencia de nivel.
+
+## Nivel que pidió para las próximas demos (26/12/2026)
+Sobre la primera demo para un salón de belleza dijo: "más impacto, muy profesional y original, minimalista y a la vez de lujo". Entonces:
+- **Una sola pieza protagonista** en la primera pantalla, con materia realista (luz, brillo, volumen, movimiento), hecha a medida para el rubro. Nada que parezca plantilla o dibujo plano.
+- **La pieza se integra con el nombre** (pasa por detrás y por delante de las letras, por ejemplo). El nombre siempre se lee completo, también en el celular.
+- **Los controles son objetos del rubro**, no botones genéricos. Ejemplo: mechones de una carta de color en vez de círculos.
+- **Lo que la persona elige llega al pedido.** Ejemplo: el tono elegido aparece en el mensaje para pedir la cita.
+- **Lujo es sacar cosas:** pocas palabras, tipografía grande y elegante, mucho aire, pocos colores.
+- **Antes de mostrarle una demo,** hacer una segunda vuelta de mejora y revisar en computadora y celular. El correo sale una sola vez: se envía recién cuando la versión final está aprobada.
