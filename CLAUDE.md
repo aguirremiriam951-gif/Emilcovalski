@@ -55,3 +55,9 @@ De la segunda tanda dijo: "básicos, principiantes", la trenza, la tijera y el e
 ## Brillo sutil y objetivo de venta (26/12/2026)
 - **Brillo sutil.** De la demo Stephy dijo: "quitaría el brillo excesivo, más top de alto nivel". Nada de estrellitas ni destellos: el lujo sale de la luz, la foto, la tipografía y el movimiento.
 - **Prueba final de cada demo:** la dueña del negocio tiene que pensar "tengo que tener sí o sí esta página web". Que vea su nombre como en una campaña de moda y cómo le llega el pedido de una clienta.
+
+## Nivel aprobado (26/12/2026)
+De A Touch of Rose dijo "ahora sí entendiste la idea, me encantó" y aprobó las diez demos. Es el nivel de referencia:
+- **Una foto de moda real que cobra vida** (el pelo se mueve, la luz sigue la mano) y ocupa toda la pantalla.
+- **Un gesto propio por salón:** pintar el pelo, abrir una cortina de pelo, tocar el agua, cambiar el set entero.
+- **Pocas palabras, nombre enorme, brillo sutil,** y el pedido de cita que se escribe solo con lo elegido.
