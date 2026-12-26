@@ -43,3 +43,11 @@ Rechazó diez demos hechas con la misma plantilla y la misma foto: "todas son ig
 - **Mucha animación desde el primer segundo,** que también responda al mouse, al dedo o al scroll.
 - **El pelo tiene que verse real** (foto o textura de foto), nunca dibujado.
 - **Primero ve las demos, después se envían.** Nada se publica ni sale por correo sin su aprobación.
+
+## Otro nivel (26/12/2026)
+De la segunda tanda dijo: "básicos, principiantes", la trenza, la tijera y el espejo "no se movían". Pidió moda, glamour, brillo, mucho lujo, todo interactivo, y fondos en movimiento o transparentes. Entonces:
+- **La animación nunca queda quieta,** tampoco si el aparato tiene activado "reducir movimiento" (así las demos anteriores quedaban congeladas). En su lugar va un botón "Pausar movimiento".
+- **Que se mueva sola** sin tocar nada, y que además responda al dedo. No depender solo del mouse ni del scroll.
+- **Fotografía de moda con vida** (pelo que se mueve, luz que recorre) antes que dibujos u objetos sueltos.
+- **Fondos en movimiento y paneles de vidrio transparente.**
+- **Primero una demo excelente, después las demás.** Mostrarla con la página y con un video.
