@@ -36,3 +36,10 @@ Sobre la primera demo para un salón de belleza dijo: "más impacto, muy profesi
 - **Lo que la persona elige llega al pedido.** Ejemplo: el tono elegido aparece en el mensaje para pedir la cita.
 - **Lujo es sacar cosas:** pocas palabras, tipografía grande y elegante, mucho aire, pocos colores.
 - **Antes de mostrarle una demo,** hacer una segunda vuelta de mejora y revisar en computadora y celular. El correo sale una sola vez: se envía recién cuando la versión final está aprobada.
+
+## Diez demos, diez mundos (26/12/2026)
+Rechazó diez demos hechas con la misma plantilla y la misma foto: "todas son iguales, demasiado aburridas, de páginas principiante". Entonces:
+- **Nunca repetir plantilla.** Cada demo lleva su propia idea (nacida del nombre o del rubro), su composición, su tipografía, sus colores y su manera de pedir la cita.
+- **Mucha animación desde el primer segundo,** que también responda al mouse, al dedo o al scroll.
+- **El pelo tiene que verse real** (foto o textura de foto), nunca dibujado.
+- **Primero ve las demos, después se envían.** Nada se publica ni sale por correo sin su aprobación.
