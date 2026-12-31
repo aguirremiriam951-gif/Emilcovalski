@@ -1,0 +1,4 @@
+- Tipografía: Gabarito (licencia OFL).
+- Guitarra, bajo y piano: muestras grabadas de tonejs-instruments (CC BY 3.0).
+- Percusión: muestras de Sonic Pi (CC0).
+- Melodía y arreglo: originales para este video.

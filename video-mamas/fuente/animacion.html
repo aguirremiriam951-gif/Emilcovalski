@@ -1,0 +1,79 @@
+<meta charset=utf8><style>@font-face{font-family:G;src:url(g.woff2);font-weight:400 900}body{margin:0}</style><canvas id=c width=1080 height=1920></canvas>
+<script>
+const x=c.getContext('2d'),PINK='#FF1F7D',INK='#2B0A57',GOLD='#FFD25E',W='#fff',PI=Math.PI;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),p=(t,a,d)=>cl((t-a)/d),L=(a,b,k)=>a+(b-a)*k;
+const out=k=>1-(1-k)**4,io=k=>k<.5?8*k**4:1-(-2*k+2)**4/2,inn=k=>k**3;
+const spr=(t,a)=>t<a?0:1-Math.exp(-(t-a)*11)*Math.cos((t-a)*12.5);
+const font=s=>x.font=`900 ${s}px G`;
+const fit=(s,w)=>{font(100);return w/x.measureText(s).width*100};
+function txt(s,cx,base,size,col,k=1,rot=0){if(k<=.001)return;x.save();x.translate(cx,base-size*.33);x.rotate(rot);x.scale(k,k);font(size);x.fillStyle=col;x.textAlign='center';x.fillText(s,0,size*.33);x.restore()}
+function heart(cx,cy,s,col,rot=0){if(s<=0)return;x.save();x.translate(cx,cy);x.rotate(rot);x.scale(s/100,s/100);x.fillStyle=col;x.beginPath();x.moveTo(0,46);x.bezierCurveTo(-20,30,-54,8,-54,-20);x.bezierCurveTo(-54,-52,-14,-58,0,-28);x.bezierCurveTo(14,-58,54,-52,54,-20);x.bezierCurveTo(54,8,20,30,0,46);x.fill();x.restore()}
+function poly(P,r){const n=P.length;x.beginPath();for(let i=0;i<n;i++){const a=P[(i+n-1)%n],b=P[i],d=P[(i+1)%n],la=Math.hypot(a[0]-b[0],a[1]-b[1]),lb=Math.hypot(d[0]-b[0],d[1]-b[1]),q=Math.min(r[i],la/2,lb/2),A=[b[0]+(a[0]-b[0])/la*q,b[1]+(a[1]-b[1])/la*q],B=[b[0]+(d[0]-b[0])/lb*q,b[1]+(d[1]-b[1])/lb*q];i?x.lineTo(...A):x.moveTo(...A);x.quadraticCurveTo(...b,...B)}x.closePath();x.fill()}
+// casa centrada en (0,0) con techo arriba; la burbuja es la misma forma dada vuelta
+const HOUSE=[[-450,-140],[-300,-245],[0,-455],[300,-245],[450,-140],[450,480],[-450,480]];
+const BUB=[[-470,-370],[150,-370],[330,-600],[340,-370],[470,-370],[470,470],[-470,470]];
+const RH=[60,0,70,0,60,70,70],RB=[130,40,60,30,130,130,130];
+function shape(m){x.fillStyle=GOLD;poly(HOUSE.map((h,i)=>[L(h[0],BUB[i][0],m),L(h[1],BUB[i][1],m)]),RH.map((h,i)=>L(h,RB[i],m)))}
+const HY=690;
+window.render=t=>{
+ x.setTransform(1,0,0,1,0,0);
+ // ---- 1. ¿Sos mamá
+ if(t<2.4){
+  x.fillStyle=PINK;x.fillRect(0,0,1080,1920);
+  const s2=fit('mama',980),s1=fit('¿Sos',760);
+  const land=t<1.2?0:Math.exp(-(t-1.2)*7)*Math.sin((t-1.2)*22);
+  x.save();const z=1+.05*inn(p(t,1.6,.8));x.translate(540,960);x.scale(z,z);x.translate(-540,-960);
+  txt('¿Sos',540,770,s1,W,L(1.12,1,out(p(t,0,.5))),L(-.05,0,out(p(t,0,.5))));
+  font(s2);let X=540-x.measureText('mama').width/2;let ax=0;
+  [...'mama'].forEach((ch,i)=>{font(s2);const w=x.measureText(ch).width,k=spr(t,.3+i*.12);if(i==3)ax=X+w/2;
+   x.save();x.translate(X+w/2,1265);x.scale(k*(1+land*(i==3?.12:.03)),k*(1-land*(i==3?.22:.05)));x.fillStyle=W;x.textAlign='center';x.fillText(ch,0,0);x.restore();X+=w});
+  // el corazón es el acento
+  if(t>.9){const f=inn(p(t,.9,.3)),b=t>1.2?-Math.abs(Math.sin((t-1.2)*9))*70*Math.exp(-(t-1.2)*5):0;
+   const beat=1+.14*Math.max(0,Math.sin((t-1.55)*10))*(t>1.55?1:0),g=inn(p(t,1.95,.45));
+   heart(L(ax+12,540,g),L(-150,965,f)+b+g*20,150*beat+g*5200,GOLD,L(.9,.22,f)*(1-g))}
+  x.restore();return}
+ // ---- 2 y 3
+ const flip=io(p(t,7.0,.75)),zo=io(p(t,4.35,.75));
+ x.fillStyle=INK;x.fillRect(0,0,1080,1920);
+ // el fondo fucsia se abre desde la burbuja
+ if(t>6.95){x.fillStyle=PINK;x.beginPath();x.arc(540,860,1500*io(p(t,6.95,.65)),0,7);x.fill()}
+ const lines=[['y querés',560,HY-55+30],['generar',740,HY+165],['dinero',740,HY+400]].map(l=>[...l,fit(l[0],l[1])]);
+ const hs=L(3.2,1,zo),breath=1+.012*Math.sin((t-5)*5.2)*(t>5.1&&t<7?1:0);
+ // casa / burbuja
+ const cy=L(HY,850,flip);
+ const smoke=t>5.1&&t<7.3;
+ if(smoke)for(let i=0;i<6;i++){const a=(t-5.1-i*.36);if(a>0){const k=a/1.5;if(k<1)heart(800+Math.sin(a*4+i)*38,HY-430-k*260,(30+60*Math.min(1,k*3))*(1-inn(k))*(1-p(t,7,.2)),i%2?W:PINK,Math.sin(a*3+i)*.3)}}
+ x.save();x.translate(540,cy);const pop=1+.06*Math.exp(-Math.max(0,t-7.75)*8)*Math.sin(Math.max(0,t-7.75)*20);
+ x.scale(hs*breath*pop*(1-.28*Math.sin(PI*flip)),hs*breath*pop*(1-.28*Math.sin(PI*flip)));x.rotate(PI*flip);
+ if(flip<1){x.fillStyle=GOLD;const ch=1-flip;x.fillRect(215,-430*ch,95,260)}
+ shape(flip);
+ if(zo>0&&flip<.5)heart(0,-268,120*spr(t,5.0)*(1-p(t,7,.2)),PINK);
+ x.restore();
+ // palabras con cámara
+ if(t<7.4){
+  const cams=lines.map(l=>[l[2]-l[3]*.3,960/l[1]]);
+  const a=io(p(t,2.88,.3)),b=io(p(t,3.48,.3));
+  let fy=L(L(cams[0][0],cams[1][0],a),cams[2][0]-90,b),z=L(L(cams[0][1],cams[1][1],a),cams[2][1],b);
+  z=L(z*(1+.05*p(t,3.7,.8)),1,zo);const sy=L(900,fy,zo)
+  const fade=1-p(t,7.0,.22);
+  x.save();x.globalAlpha=fade;x.translate(540,L(sy,HY,p(t,7,.4)*0));x.scale(z*breath,z*breath);x.translate(-540,-fy);
+  lines.forEach((l,i)=>{const at=[2.4,3.0,3.6][i];if(i<2)txt(l[0],540,l[2],l[3],INK,spr(t,at-.05),0);
+   else{font(l[3]);let X=540-x.measureText(l[0]).width/2;[...l[0]].forEach((ch,j)=>{font(l[3]);const w=x.measureText(ch).width,k=spr(t,at+j*.05),hop=t>5.6&&t<6.4?-26*Math.max(0,Math.sin((t-5.6-j*.06)*10))*(t-5.6-j*.06<.314?1:0):0;x.save();x.translate(X+w/2,l[2]+hop);x.scale(k,k);x.fillStyle=PINK;x.textAlign='center';x.fillText(ch,0,0);x.restore();X+=w})}
+   });
+  x.restore();
+  const o=out(p(t,6.95,.3));
+  x.save();x.globalAlpha=1-o;x.translate(0,o*120);
+  txt('desde',540,1385,fit('desde',480),W,spr(t,4.8));txt('tu casa?',540,1590,fit('tu casa?',860),W,spr(t,5.1));x.restore();
+ }
+ // ---- burbuja: puntitos de "escribiendo" que terminan siendo los "..."
+ if(t>7.6){
+  const s=fit('y te cuento',800),sE=fit('Escribime',800),sC=fit('cómo',560);
+  txt('Escribime',540,730,sE,INK,spr(t,8.7));txt('y te cuento',540,905,s,INK,spr(t,9.0));
+  const m=io(p(t,8.4,.45));font(sC);const cw=x.measureText('cómo').width;
+  txt('cómo',150+cw/2,1140,sC,PINK,spr(t,9.45));
+  for(let i=0;i<3;i++){const k=spr(t,7.7+i*.12),w=Math.max(0,Math.sin((t-7.9-i*.16)*2*PI/1.2*1))**3;
+   const r=L(48,26,m);x.fillStyle=m>.5?PINK:INK;x.beginPath();x.arc(L(540+(i-1)*150,150+cw+58+i*70,m),L(860,1114,m)-w*L(70,38,m),r*k,0,7);x.fill()}
+  const h=spr(t,10.2);if(h>0){x.fillStyle=W;x.beginPath();x.arc(955,400,98*h,0,7);x.fill();heart(955,404,112*h*(1+.12*Math.max(0,Math.sin((t-10.6)*2*PI/.6))*(t>10.6?1:0)),PINK,.12)}
+ }
+};
+</script>
